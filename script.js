@@ -69,7 +69,36 @@ class Die {
   }
 }
 
-const roll = () => 1 + Math.floor(Math.random() * 6);
+// ---------- Pengacak yang adil ----------
+// Bilangan acak kriptografis (lebih baik dari Math.random), tanpa bias modulo.
+function randInt(n) {
+  const max = Math.floor(0x100000000 / n) * n;
+  const buf = new Uint32Array(1);
+  let x;
+  do {
+    crypto.getRandomValues(buf);
+    x = buf[0];
+  } while (x >= max);
+  return x % n;
+}
+
+// "Kantong" berisi ke-36 titik sampel (merah, kuning), diacak (Fisher–Yates).
+// Setiap 36 lemparan, setiap pasangan muncul tepat sekali, sehingga frekuensi
+// selisih selalu sesuai tabel peluang: 0→6, 1→10, 2→8, 3→6, 4→4, 5→2 (dari 36),
+// dan dadu merah lebih besar sama seringnya dengan dadu kuning lebih besar.
+let bag = [];
+function refillBag() {
+  bag = [];
+  for (let r = 1; r <= 6; r++) for (let y = 1; y <= 6; y++) bag.push([r, y]);
+  for (let i = bag.length - 1; i > 0; i--) {
+    const j = randInt(i + 1);
+    [bag[i], bag[j]] = [bag[j], bag[i]];
+  }
+}
+function nextPair() {
+  if (bag.length === 0) refillBag();
+  return bag.pop();
+}
 
 const red = new Die(document.getElementById("redDie"), 1, 0);
 const yellow = new Die(document.getElementById("yellowDie"), 1, 0);
@@ -88,6 +117,21 @@ const els = {
 let count = 0;
 let busy = false;
 
+// ---------- Statistik selisih ----------
+const SAMPLE = [6, 10, 8, 6, 4, 2]; // banyak titik sampel untuk selisih 0..5
+let freq = [0, 0, 0, 0, 0, 0];
+
+function renderStats() {
+  const row = document.getElementById("freqRow");
+  const rel = document.getElementById("relRow");
+  row.innerHTML = "<th>Frekuensi muncul</th>";
+  rel.innerHTML = "<th>Frekuensi relatif</th>";
+  freq.forEach((f) => {
+    row.insertAdjacentHTML("beforeend", `<td>${f}</td>`);
+    rel.insertAdjacentHTML("beforeend", `<td>${count ? `${f}/${count}` : "–"}</td>`);
+  });
+}
+
 function setValue(el, text) {
   el.textContent = text;
   el.classList.remove("pop");
@@ -101,8 +145,7 @@ function rollBoth() {
   els.rollBtn.disabled = true;
   els.status.textContent = "Dadu sedang bergulir…";
 
-  const r = roll();
-  const y = roll();
+  const [r, y] = nextPair();
 
   els.dieBtns.forEach((b) => {
     b.classList.remove("rolling");
@@ -118,6 +161,8 @@ function rollBoth() {
     setValue(els.red, r);
     setValue(els.yellow, y);
     setValue(els.diff, Math.abs(r - y));
+    freq[Math.abs(r - y)] += 1;
+    renderStats();
     els.status.textContent = r === y ? "Kembar! Kedua dadu sama." : "Lihat angka di sisi atas kedua dadu!";
     els.dieBtns.forEach((b) => b.classList.remove("rolling"));
     els.rollBtn.disabled = false;
@@ -128,6 +173,9 @@ function rollBoth() {
 function reset() {
   if (busy) return;
   count = 0;
+  freq = [0, 0, 0, 0, 0, 0];
+  bag = [];
+  renderStats();
   els.count.textContent = "0";
   els.red.textContent = "—";
   els.yellow.textContent = "—";
@@ -137,6 +185,7 @@ function reset() {
   yellow.show(1, false);
 }
 
+renderStats();
 els.rollBtn.addEventListener("click", rollBoth);
 els.resetBtn.addEventListener("click", reset);
 els.dieBtns.forEach((b) => b.addEventListener("click", rollBoth));
