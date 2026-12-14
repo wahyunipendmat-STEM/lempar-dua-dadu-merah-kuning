@@ -59,6 +59,24 @@
       </button>
       <button class="btn ghost" id="resetBtn">Reset</button>
     </div>
+
+    <section class="stats">
+      <h2>Statistik Selisih</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Selisih (nomor kuda)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Banyak titik sampel</th><td>6</td><td>10</td><td>8</td><td>6</td><td>4</td><td>2</td></tr>
+            <tr><th>Peluang</th><td>6/36 = 1/6</td><td>10/36 = 5/18</td><td>8/36 = 2/9</td><td>6/36 = 1/6</td><td>4/36 = 1/9</td><td>2/36 = 1/18</td></tr>
+            <tr id="freqRow"></tr>
+            <tr id="relRow"></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Setiap 36 lemparan, ke-36 pasangan (merah, kuning) masing-masing muncul tepat sekali dalam urutan acak, sehingga frekuensi selisih sama dengan banyak titik sampel.</p>
+    </section>
   </main>
 
   <footer>Setiap dadu memiliki enam sisi dengan peluang yang sama.</footer>
