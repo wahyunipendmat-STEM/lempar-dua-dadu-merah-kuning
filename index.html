@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lempar Dua Dadu</title>
+  <meta name="description" content="Lempar dua dadu 3D, merah dan kuning, lalu lihat angka dan selisih absolutnya." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i class="sq red"></i><i class="sq yellow"></i></span>
+      <span>LABORATORIUM DADU</span>
+    </div>
+    <div class="counter">Lemparan: <strong id="rollCount">0</strong></div>
+  </header>
+
+  <main>
+    <h1>Lempar Dua Dadu</h1>
+    <p class="subtitle">Klik salah satu dadu untuk melempar keduanya.</p>
+
+    <section class="table" aria-label="Meja pelemparan dadu">
+      <div class="table-label">Meja lempar</div>
+
+      <div class="dice-row">
+        <button class="die-btn" id="redBtn" aria-label="Lempar dadu merah dan kuning">
+          <div class="scene"><div class="cube red" id="redDie"></div></div>
+          <div class="shadow"></div>
+        </button>
+        <button class="die-btn" id="yellowBtn" aria-label="Lempar dadu merah dan kuning">
+          <div class="scene"><div class="cube yellow" id="yellowDie"></div></div>
+          <div class="shadow"></div>
+        </button>
+      </div>
+
+      <p class="status" id="status" aria-live="polite">Siap? Klik dadu untuk memulai.</p>
+    </section>
+
+    <section class="results">
+      <div class="card">
+        <div class="card-title"><i class="dot red"></i>Dadu Merah</div>
+        <div class="card-value" id="redValue">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="dot yellow"></i>Dadu Kuning</div>
+        <div class="card-value" id="yellowValue">—</div>
+      </div>
+      <div class="card accent">
+        <div class="card-title">Selisih Absolut</div>
+        <div class="card-value" id="diffValue">—</div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn primary" id="rollBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/></svg>
+        Lempar Dadu
+      </button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+    </div>
+  </main>
+
+  <footer>Setiap dadu memiliki enam sisi dengan peluang yang sama.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
